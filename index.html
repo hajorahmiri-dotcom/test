@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار الهوية الشخصية - SSM | العبور</title>
+    
+    <!-- Google Fonts - Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ========== Global Styles ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #FFFFFF;
+            color: #2D2A2B;
+            min-height: 100vh;
+            direction: rtl;
+            text-align: right;
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ========== Brand Header ========== */
+        .brand-header {
+            text-align: center;
+            padding: 30px 0 20px;
+            font-size: 2em;
+            font-weight: 700;
+            color: #8A6E8F;
+            letter-spacing: 1px;
+        }
+
+        /* ========== Card Styles ========== */
+        .card {
+            background: #FDF4E3;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 20px 0;
+            box-shadow: 0 4px 20px rgba(138, 110, 143, 0.1);
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========== Typography ========== */
+        h1 {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #8A6E8F;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 1.8em;
+            font-weight: 600;
+            color: #8A6E8F;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            font-size: 1.4em;
+            font-weight: 600;
+            color: #8A6E8F;
+            margin: 25px 0 15px;
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            color: #8A6E8F;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .welcome-text {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+            font-size: 1.1em;
+            line-height: 2;
+            color: #2D2A2B;
+            border-right: 4px solid #8A6E8F;
+        }
+
+        /* ========== Patterns Display ========== */
+        .patterns-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .pattern-item {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(138, 110, 143, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .pattern-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 15px rgba(138, 110, 143, 0.2);
+        }
+
+        .pattern-name {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #8A6E8F;
+            margin-bottom: 5px;
+        }
+
+        .pattern-desc {
+            font-size: 0.95em;
+            color: #2D2A2B;
+        }
+
+        /* ========== Form Elements ========== */
+        .form-group {
+            margin: 25px 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #2D2A2B;
+            font-size: 1.1em;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #8A6E8F;
+            border-radius: 10px;
+            font-size: 1em;
+            font-family: 'Cairo', sans-serif;
+            transition: all 0.3s;
+            background: white;
+            color: #2D2A2B;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #8A6E8F;
+            box-shadow: 0 0 0 3px rgba(138, 110, 143, 0.1);
+        }
+
+        /* ========== Question Styles ========== */
+        .question-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 25px 0;
+            border-right: 4px solid #8A6E8F;
+            box-shadow: 0 2px 15px rgba(138, 110, 143, 0.1);
+        }
+
+        .question-text {
+            font-size: 1.3em;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: #2D2A2B;
+        }
+
+        .options {
+            display: grid;
+            gap: 12px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            padding: 18px 20px;
+            background: #FDF4E3;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .option-item:hover {
+            border-color: #8A6E8F;
+            background: white;
+        }
+
+        .option-item input[type="radio"] {
+            margin-left: 15px;
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            accent-color: #8A6E8F;
+        }
+
+        .option-item label {
+            margin: 0;
+            cursor: pointer;
+            flex: 1;
+            font-weight: 400;
+            font-size: 1.05em;
+        }
+
+        .option-item input[type="radio"]:checked + label {
+            color: #8A6E8F;
+            font-weight: 600;
+        }
+
+        /* ========== Progress Bar ========== */
+        .progress-container {
+            margin: 25px 0;
+        }
+
+        .progress-text {
+            text-align: center;
+            font-size: 1.1em;
+            color: #8A6E8F;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #8A6E8F 0%, #b08eb5 100%);
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+
+        /* ========== Button Styles ========== */
+        .btn {
+            padding: 16px 40px;
+            font-size: 1.2em;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Cairo', sans-serif;
+            display: inline-block;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: #8A6E8F;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #6f5672;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(138, 110, 143, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #8A6E8F;
+            border: 2px solid #8A6E8F;
+        }
+
+        .btn-secondary:hover {
+            background: #8A6E8F;
+            color: white;
+        }
+
+        .btn-block {
+            width: 100%;
+            display: block;
+        }
+
+        .btn-center {
+            text-align: center;
+            margin: 35px 0;
+        }
+
+        /* ========== Results Styles ========== */
+        .result-intro {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 25px 0;
+            border-right: 4px solid #8A6E8F;
+            line-height: 2;
+        }
+
+        .top-pattern-card {
+            background: linear-gradient(135deg, #8A6E8F 0%, #b08eb5 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin: 30px 0;
+            box-shadow: 0 8px 30px rgba(138, 110, 143, 0.3);
+        }
+
+        .top-pattern-card h3 {
+            font-size: 2.2em;
+            margin-bottom: 15px;
+            color: white;
+        }
+
+        .top-pattern-card .percentage {
+            font-size: 3em;
+            font-weight: 700;
+            margin: 20px 0;
+        }
+
+        .pattern-section {
+            margin: 20px 0;
+            line-height: 2;
+        }
+
+        .pattern-section h4 {
+            color: white;
+            font-size: 1.3em;
+            margin: 15px 0 10px;
+            font-weight: 600;
+        }
+
+        .pattern-section p {
+            margin: 8px 0;
+            font-size: 1.05em;
+        }
+
+        .affirmation {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-style: italic;
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+
+        /* ========== Other Patterns Display ========== */
+        .patterns-list {
+            margin: 30px 0;
+        }
+
+        .pattern-bar-item {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-right: 4px solid #8A6E8F;
+            box-shadow: 0 2px 15px rgba(138, 110, 143, 0.1);
+        }
+
+        .pattern-bar-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .pattern-bar-title {
+            font-size: 1.4em;
+            font-weight: 600;
+            color: #8A6E8F;
+        }
+
+        .pattern-bar-percentage {
+            font-size: 1.6em;
+            font-weight: 700;
+            color: #8A6E8F;
+        }
+
+        .pattern-progress-bar {
+            height: 15px;
+            background: #FDF4E3;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .pattern-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #8A6E8F 0%, #b08eb5 100%);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        /* ========== Next Steps Section ========== */
+        .next-steps {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            margin: 40px 0;
+            border-right: 4px solid #8A6E8F;
+        }
+
+        .next-steps h3 {
+            font-size: 1.8em;
+            margin-bottom: 25px;
+        }
+
+        .step-item {
+            background: #FDF4E3;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .step-item h4 {
+            font-size: 1.3em;
+            color: #8A6E8F;
+            margin-bottom: 15px;
+        }
+
+        .step-item p {
+            margin-bottom: 20px;
+            line-height: 1.9;
+        }
+
+        .closing-message {
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: 500;
+            color: #8A6E8F;
+            margin-top: 30px;
+            line-height: 2;
+        }
+
+        /* ========== Footer ========== */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #8A6E8F;
+            margin-top: 60px;
+            border-top: 2px solid #FDF4E3;
+        }
+
+        footer .copyright {
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+
+        /* ========== Utility Classes ========== */
+        .hidden {
+            display: none !important;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* ========== Responsive Design ========== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            .card {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            h2 {
+                font-size: 1.5em;
+            }
+
+            .brand-header {
+                font-size: 1.5em;
+            }
+
+            .patterns-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .top-pattern-card h3 {
+                font-size: 1.8em;
+            }
+
+            .top-pattern-card .percentage {
+                font-size: 2.5em;
+            }
+
+            .btn {
+                padding: 14px 30px;
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Brand Header -->
+    <div class="brand-header">SSM | العبور</div>
+
+    <div class="container">
+        <!-- ========== Screen 1: Welcome ========== -->
+        <div id="screen-welcome" class="screen">
+            <div class="card">
+                <h1>اختبار الهوية الشخصية</h1>
+                <p class="subtitle">اكتشف النمط الذي يعبّر عن جوهرك الحقيقي</p>
+                
+                <div class="welcome-text">
+                    هذا الاختبار يقيس سبعة أنماط أساسية للشخصية. اختر الإجابة التي تشبهك أكثر في كل سؤال. أجب بصدق، لا توجد إجابة صحيحة أو خاطئة.
+                </div>
+
+                <h3>الأنماط السبعة:</h3>
+                <div class="patterns-grid">
+                    <div class="pattern-item">
+                        <div class="pattern-name">الحارس</div>
+                        <div class="pattern-desc">الحامي</div>
+                    </div>
+                    <div class="pattern-item">
+                        <div class="pattern-name">العاشق</div>
+                        <div class="pattern-desc">المحب</div>
+                    </div>
+                    <div class="pattern-item">
+                        <div class="pattern-name">المقاتل</div>
+                        <div class="pattern-desc">الشجاع</div>
+                    </div>
+                    <div class="pattern-item">
+                        <div class="pattern-name">الباحث</div>
+                        <div class="pattern-desc">الفضولي</div>
+                    </div>
+                    <div class="pattern-item">
+                        <div class="pattern-name">المثالي</div>
+                        <div class="pattern-desc">صاحب المبادئ</div>
+                    </div>
+                    <div class="pattern-item">
+                        <div class="pattern-name">المتقن</div>
+                        <div class="pattern-desc">المحترف</div>
+                    </div>
+                    <div class="pattern-item">
+                        <div class="pattern-name">الحاضر</div>
+                        <div class="pattern-desc">الواعي الهادئ</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="userName">الاسم (اختياري)</label>
+                    <input type="text" id="userName" placeholder="اكتب اسمك - اختياري">
+                </div>
+
+                <div class="btn-center">
+                    <button class="btn btn-primary btn-block" onclick="startTest()">
+                        ابدأ الاختبار
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== Screen 2: Questions ========== -->
+        <div id="screen-questions" class="screen hidden">
+            <div class="card">
+                <div class="progress-container">
+                    <div class="progress-text" id="progressText">السؤال 1 من 14</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill" style="width: 7.14%"></div>
+                    </div>
+                </div>
+
+                <div id="questionsContainer"></div>
+
+                <div class="btn-center">
+                    <button class="btn btn-primary btn-block" id="nextQuestionBtn" onclick="nextQuestion()">
+                        التالي
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== Screen 3: Results ========== -->
+        <div id="screen-results" class="screen hidden">
+            <div class="card">
+                <h1>نتيجتك في اختبار الهوية الشخصية</h1>
+                
+                <h2 id="greetingText" class="text-center"></h2>
+
+                <div id="topPatternCard"></div>
+
+                <h2 style="margin-top: 50px;">جميع الأنماط:</h2>
+                <div id="allPatternsContainer"></div>
+
+                <div class="next-steps">
+                    <h3>📌 خطواتك التالية:</h3>
+                    
+                    <div class="step-item">
+                        <h4>🧘‍♀️ جلسة خاصة معي</h4>
+                        <p>اكتشف نمطك بعمق في جلسة فردية معي. أساعدك على فهم نفسك وتحويل نقاط قوتك إلى حياة متوازنة.</p>
+                        <a href="#" class="btn btn-primary">احجز جلستك هنا</a>
+                    </div>
+
+                    <div class="step-item">
+                        <h4>🌿 انضم إلى مجتمعنا</h4>
+                        <p>تعال إلى مساحة آمنة مع نساء مثلك، نتبادل الخبرات وندعم بعضنا في رحلة النمو.</p>
+                        <a href="#" class="btn btn-primary">انضم إلى المجتمع</a>
+                    </div>
+
+                    <div class="closing-message">
+                        معاً، نحو حياة أكثر وعياً وتوازناً.<br>
+                        كل التوفيق،<br>
+                        <strong>فريق SSM | العبور</strong>
+                    </div>
+                </div>
+
+                <div class="btn-center">
+                    <button class="btn btn-secondary btn-block" onclick="resetTest()">
+                        إعادة الاختبار
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="copyright">
+            © 2026 SSM | العبور · جميع الحقوق محفوظة
+        </div>
+    </footer>
+
+    <script>
+        // ========== Data Structure ==========
+        
+        // Questions array with pattern mapping
+        const questions = [
+            {
+                id: 1,
+                text: "عندما يزداد التوتر في موقف ما، ماذا تفعل غالباً؟",
+                options: [
+                    { text: "أتولى القيادة وأحاول خلق النظام", pattern: "الحارس" },
+                    { text: "أتناغم مع الآخرين وأتكيف مع ما يحتاجونه", pattern: "العاشق" },
+                    { text: "أستمر رغم الصعوبات وأعتمد على قوتي", pattern: "المقاتل" },
+                    { text: "أتأمل الموقف وأفهم ما يحدث حولي", pattern: "الباحث" },
+                    { text: "أبحث عن طريقة أفضل، أكثر دقة وكمالاً", pattern: "المثالي" },
+                    { text: "أسعى للانسجام وأحاول تحسين الأجواء", pattern: "المتقن" },
+                    { text: "أبقى هادئاً وأشعر بما هو كائن دون الحاجة للتدخل الفوري", pattern: "الحاضر" }
+                ]
+            },
+            {
+                id: 2,
+                text: "عندما يكون هناك توتر أو صراع في علاقتك، ماذا تفعل؟",
+                options: [
+                    { text: "أتحمل المسؤولية وأحل المشكلة", pattern: "الحارس" },
+                    { text: "أبذل جهداً إضافياً لأنني لا أريد أن أخيب ظن الآخرين", pattern: "العاشق" },
+                    { text: "أنسحب لأن الضعف يشعرني بعدم الأمان", pattern: "المقاتل" },
+                    { text: "أشعر بالتوتر بشدة وأتمنى أن ينتهي سريعاً", pattern: "الباحث" },
+                    { text: "أبدأ بالشك في نفسي وأحاول تصحيح أخطائي", pattern: "المثالي" },
+                    { text: "أحاول استعادة الانسجام وتخفيف التوتر", pattern: "المتقن" },
+                    { text: "أبقى قريباً من نفسي وأشعر بما يحدث دون التسرع في رد الفعل", pattern: "الحاضر" }
+                ]
+            },
+            {
+                id: 3,
+                text: "كيف تظهر حبك أو عاطفتك للآخرين؟",
+                options: [
+                    { text: "أحمي من أحب وأوفر لهم الأمان", pattern: "الحارس" },
+                    { text: "أعتني بهم، أستمع لهم، وأكون موجودة من أجلهم", pattern: "العاشق" },
+                    { text: "أتحمل المسؤولية وأحل المشاكل", pattern: "المقاتل" },
+                    { text: "أمنحهم مساحتهم الخاصة ولا أثقل عليهم بمشاعري", pattern: "الباحث" },
+                    { text: "أبذل قصارى جهدي وأرتب كل شيء بأفضل صورة", pattern: "المثالي" },
+                    { text: "أحرص على أن تبقى العلاقة دافئة ومتوازنة", pattern: "المتقن" },
+                    { text: "حضوري الواعي معهم هو أعمق أشكال العطاء", pattern: "الحاضر" }
+                ]
+            },
+            {
+                id: 4,
+                text: "ما هو رد فعلك الأول تجاه التوتر أو الأزمات أو التحديات في حياتك؟",
+                options: [
+                    { text: "أسيطر على الموقف وأحاول فهمه", pattern: "الحارس" },
+                    { text: "أتفقد الآخرين أولاً وأرى كيف يمكنني مساعدتهم", pattern: "العاشق" },
+                    { text: "أستمر وأعتمد على قوة إرادتي", pattern: "المقاتل" },
+                    { text: "أتراجع خطوة للوراء وأتمنى أن تزول الأمور وحدها", pattern: "الباحث" },
+                    { text: "أعمل بجد لإيجاد حل وأبحث عن طريقة أفضل", pattern: "المثالي" },
+                    { text: "أتدخل فوراً لإعادة التوازن والانسجام", pattern: "المتقن" },
+                    { text: "أتوقف قليلاً، أتنفس، وأنظر ما الذي تحتاجه مني اللحظة", pattern: "الحاضر" }
+                ]
+            },
+            {
+                id: 5,
+                text: "عندما يسود الهدوء ولا تحتاج لفعل شيء، ماذا يحدث لك؟",
+                options: [
+                    { text: "أبقى في حالة تأهب داخلي", pattern: "الحارس" },
+                    { text: "أشعر بالذنب وكأنه يجب أن أفعل شيئاً مفيداً", pattern: "العاشق" },
+                    { text: "أشعر بقلق داخلي ورغبة في الانشغال", pattern: "المقاتل" },
+                    { text: "أبتعد عن التواصل وأحب أن أكون غير مرئية", pattern: "الباحث" },
+                    { text: "أشعر بضغط داخلي يدفعني لإنجاز شيء", pattern: "المثالي" },
+                    { text: "أشعر بعدم الارتياح وأراقب مشاعر الآخرين", pattern: "المتقن" },
+                    { text: "أستمتع بالهدوء وأشعر بالاكتفاء", pattern: "الحاضر" }
+                ]
+            },
+            {
+                id: 6,
+                text: "ما هو الدور الذي تأخذه تلقائياً داخل المجموعات؟",
+                options: [
+                    { text: "المنظم الذي يحافظ على النظام", pattern: "الحارس" },
+                    { text: "المهدئ الذي يخفف التوتر", pattern: "العاشق" },
+                    { text: "المثابر الذي يستمر حتى في الظروف الصعبة", pattern: "المقاتل" },
+                    { text: "المتراجع الذي يفضل البقاء في الخلفية", pattern: "الباحث" },
+                    { text: "المتفوق الذي يريد أن يقدم الأفضل", pattern: "المثالي" },
+                    { text: "الموحد الذي يجمع الناس ببعضهم", pattern: "المتقن" },
+                    { text: "نفسي فقط، لا أحتاج لارتداء قناع معين", pattern: "الحاضر" }
+                ]
+            },
+            {
+                id: 7,
+                text: "ما هي أفكارك عندما لا يسير شيء حسب الخطة؟",
+                options: [
+                    { text: "كان يجب أن أتوقع ذلك وأمنعه", pattern: "الحارس" },
+                    { text: "ماذا يمكنني أن أفعل لأصلح الأمر للآخرين؟", pattern: "العاشق" },
+                    { text: "سأنجح مهما حدث", pattern: "المقاتل" },
+                    { text: "ربما عليّ أن أترك هذا وألا أفكر فيه", pattern: "الباحث" },
+                    { text: "يجب أن أبذل جهداً أكبر لأصلح الأمر", pattern: "المثالي" },
+                    { text: "كيف يمكنني تجنب أن يتسبب هذا في صراع؟", pattern: "المتقن" },
+                    { text: "كل شيء يسير كما يجب، أنا أثق في تدفق الحياة", pattern: "الحاضر" }
+                ]
+            },
+            {
+                id: 8,
+                text: "ماذا تفعل عادة عندما تشتد المشاعر؟",
+                options: [
+                    { text: "أحاول حل المشكلة بعقلي", pattern: "الحارس" },
+                    { text: "أهتم بالآخرين وأتوجه نحوهم", pattern: "العاشق" },
+                    { text: "أتجاهل المشاعر وأستمر في حياتي", pattern: "المقاتل" },
+                    { text: "أشغل نفسي بشيء آخر لأتجنب الشعور", pattern: "الباحث" },
+                    { text: "أحاول السيطرة على مشاعري وأضبطها", pattern: "المثالي" },
+                    { text: "أكبت مشاعري ولا أظهرها للآخرين", pattern: "المتقن" },
+                    { text: "أترك المشاعر تمر خلالي دون أن أكبتها أو أحللها", pattern: "الحاضر" }
+                ]
+            },
+            {
+                id: 9,
+                text: "عندما يصبح الحديث شخصياً أو حساساً، ماذا تفعل؟",
+                options: [
+                    { text: "أستمع وأحاول فهم الموقف", pattern: "الحارس" },
+                    { text: "أتعاطف وأشارك بحذر", pattern: "العاشق" },
+                    { text: "أبقى هادئاً ولا أظهر الكثير", pattern: "المقاتل" },
+                    { text: "أفضل إنهاء الحديث أو تغيير الموضوع", pattern: "الباحث" },
+                    { text: "أحاول أن أكون مثالياً في ردي", pattern: "المثالي" },
+                    { text: "أحرص على أن لا يخرج الحديث عن السيطرة", pattern: "المتقن" },
+                    { text: "أبقى حاضراً بوعي دون أن أفقد اتصالي بنفسي", pattern: "الحاضر" }
+                ]
+            },
+            {
+                id: 10,
+                text: "ما الذي يحرّكك بقوة على مستوى اللاوعي؟",
+                options: [
+                    { text: "الحاجة للنظام والسيطرة", pattern: "الحارس" },
+                    { text: "الحاجة لأن أكون ذات معنى للآخرين", pattern: "العاشق" },
+                    { text: "الحاجة لأن أبقى قوية مهما حدث", pattern: "المقاتل" },
+                    { text: "الحاجة للهدوء والسلام الداخلي", pattern: "الباحث" },
+                    { text: "الحاجة لفعل الأشياء بشكل صحيح وكامل", pattern: "المثالي" },
+                    { text: "الحاجة لأن تبقى الأمور جيدة بين الناس", pattern: "المتقن" },
+                    { text: "الحاجة لأن أكون حاضرة مع نفسي أولاً", pattern: "الحاضر" }
+                ]
+            },
+            {
+                id: 11,
+                text: "كيف تتعلم أفضل؟",
+                options: [
+                    { text: "بالتجربة والممارسة", pattern: "الحارس" },
+                    { text: "بالتفاعل مع الآخرين", pattern: "العاشق" },
+                    { text: "بمواجهة التحديات", pattern: "المقاتل" },
+                    { text: "بالقراءة والبحث", pattern: "الباحث" },
+                    { text: "بالتأمل والتفكر", pattern: "المثالي" },
+                    { text: "بالتدريب والمران", pattern: "المتقن" },
+                    { text: "بالصمت والمراقبة", pattern: "الحاضر" }
+                ]
+            },
+            {
+                id: 12,
+                text: "ما هو أكبر مخاوفك؟",
+                options: [
+                    { text: "أن أعجز عن حماية من أحب", pattern: "الحارس" },
+                    { text: "أن أفقد من أحب", pattern: "العاشق" },
+                    { text: "أن أظهر ضعيفاً", pattern: "المقاتل" },
+                    { text: "أن أجهل شيئاً مهماً", pattern: "الباحث" },
+                    { text: "أن أتخلى عن مبادئي", pattern: "المثالي" },
+                    { text: "أن لا أتقن عملي", pattern: "المتقن" },
+                    { text: "أن أفقد اتصالي بذاتي الحقيقية", pattern: "الحاضر" }
+                ]
+            },
+            {
+                id: 13,
+                text: "كيف تتصالح مع نفسك بعد خطأ؟",
+                options: [
+                    { text: "أتحمل المسؤولية وأتعلم", pattern: "الحارس" },
+                    { text: "أسامح نفسي بسرعة", pattern: "العاشق" },
+                    { text: "أحاول التعويض بقوة", pattern: "المقاتل" },
+                    { text: "أحلل سبب الخطأ", pattern: "الباحث" },
+                    { text: "أراجع مبادئي وقيمي", pattern: "المثالي" },
+                    { text: "أعمل على تطوير نفسي", pattern: "المتقن" },
+                    { text: "أتأمل وأتصالح مع ذاتي", pattern: "الحاضر" }
+                ]
+            },
+            {
+                id: 14,
+                text: "أي جملة تصف حياتك المثالية؟",
+                options: [
+                    { text: "حياة آمنة مع من أحب", pattern: "الحارس" },
+                    { text: "حياة مليئة بالحب والعطاء", pattern: "العاشق" },
+                    { text: "حياة مليئة بالتحديات والانتصارات", pattern: "المقاتل" },
+                    { text: "حياة مليئة بالمعرفة والاكتشافات", pattern: "الباحث" },
+                    { text: "حياة تعكس قيمي ومبادئي", pattern: "المثالي" },
+                    { text: "حياة منظمة ومتقنة", pattern: "المتقن" },
+                    { text: "حياة هادئة وأنا حاضرة مع ذاتي", pattern: "الحاضر" }
+                ]
+            }
+        ];
+
+        // Patterns data with descriptions
+        const patterns = {
+            "الحارس": {
+                strengths: "الولاء، الشجاعة، الاعتماد عليه",
+                challenge: "قد يتحمل مسؤوليات أكثر من اللازم",
+                advice: "تذكر أن تحمي نفسك أيضاً، فأنت تستحق الرعاية",
+                affirmation: "أنا قوي بما يكفي لحماية نفسي والآخرين"
+            },
+            "العاشق": {
+                strengths: "التعاطف، الإخلاص، بناء علاقات قوية",
+                challenge: "قد يتأثر عاطفياً بسهولة",
+                advice: "أحب نفسك كما تحب الآخرين، فأنت مصدر الحب",
+                affirmation: "قلبي مملوء بالحب وأنا أستحق أن أُحب"
+            },
+            "المقاتل": {
+                strengths: "الشجاعة، الإرادة، المثابرة",
+                challenge: "قد يميل إلى الصراع أحياناً",
+                advice: "قوتك الحقيقية في السلام الداخلي، اختر معاركك بحكمة",
+                affirmation: "أنا شجاع وقوي، وأختار السلام عندما أريد"
+            },
+            "الباحث": {
+                strengths: "التفكير العميق، التحليل، حب التعلم",
+                challenge: "قد يفرط في التفكير",
+                advice: "أحياناً الحكمة تأتي من الصمت وليس من البحث",
+                affirmation: "أنا أتعلم كل يوم، وعقلي نعمة وأنا أشكره"
+            },
+            "المثالي": {
+                strengths: "الأخلاق، الإلهام، الرؤية",
+                challenge: "قد يشعر بالإحباط من الواقع",
+                advice: "كن التغيير الذي تريد رؤيته في العالم",
+                affirmation: "رؤيتي للعالم الأفضل تبدأ من داخلي أولاً"
+            },
+            "المتقن": {
+                strengths: "الاحتراف، التنظيم، الإنجاز",
+                challenge: "قد يصبح شديد الكمال",
+                advice: "أحياناً الجمال في العفوية وليس في الكمال فقط",
+                affirmation: "أنا أتقن ما أفعل، وأحب نفسي حتى عندما لا أكون مثالياً"
+            },
+            "الحاضر": {
+                strengths: "الحكمة، الهدوء، الرؤية المتوازنة",
+                challenge: "قد ينعزل أحياناً",
+                advice: "حضورك الواعي هدية للعالم، شاركه مع الآخرين",
+                affirmation: "حضوري الواعي هو نوري، وأنا أشاركه مع العالم بحب"
+            }
+        };
+
+        // ========== State Management ==========
+        let currentQuestionIndex = 0;
+        let answers = {};
+        let userName = "";
+
+        // ========== Navigation Functions ==========
+        
+        function nextScreen(screenId) {
+            // Hide all screens
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.add('hidden');
+            });
+            
+            // Show target screen
+            document.getElementById(screenId).classList.remove('hidden');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function startTest() {
+            userName = document.getElementById('userName').value.trim();
+            currentQuestionIndex = 0;
+            answers = {};
+            renderQuestion();
+            nextScreen('screen-questions');
+        }
+
+        // ========== Question Rendering ==========
+        
+        function renderQuestion() {
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = '';
+            
+            // Render current question
+            const question = questions[currentQuestionIndex];
+            const questionCard = document.createElement('div');
+            questionCard.className = 'question-card';
+            
+            let optionsHTML = '<div class="options">';
+            question.options.forEach((option, index) => {
+                const optionId = `q${question.id}_opt${index}`;
+                const checked = answers[question.id] === option.pattern ? 'checked' : '';
+                optionsHTML += `
+                    <div class="option-item">
+                        <input type="radio" 
+                               id="${optionId}" 
+                               name="q${question.id}" 
+                               value="${option.pattern}"
+                               ${checked}
+                               onchange="saveAnswer(${question.id}, '${option.pattern}')">
+                        <label for="${optionId}">${option.text}</label>
+                    </div>
+                `;
+            });
+            optionsHTML += '</div>';
+            
+            questionCard.innerHTML = `
+                <div class="question-text">
+                    <strong>السؤال ${currentQuestionIndex + 1}:</strong> ${question.text}
+                </div>
+                ${optionsHTML}
+            `;
+            
+            container.appendChild(questionCard);
+            
+            // Update progress
+            updateProgress();
+            
+            // Update button text
+            const btn = document.getElementById('nextQuestionBtn');
+            if (currentQuestionIndex === questions.length - 1) {
+                btn.textContent = 'عرض النتيجة';
+            } else {
+                btn.textContent = 'التالي';
+            }
+        }
+
+        function saveAnswer(questionId, pattern) {
+            answers[questionId] = pattern;
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressText').textContent = 
+                `السؤال ${currentQuestionIndex + 1} من ${questions.length}`;
+        }
+
+        function nextQuestion() {
+            // Check if current question is answered
+            if (answers[questions[currentQuestionIndex].id] === undefined) {
+                alert('يرجى اختيار إجابة قبل المتابعة');
+                return;
+            }
+            
+            // Move to next question or show results
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+            } else {
+                calculateAndShowResults();
+            }
+        }
+
+        // ========== Results Calculation ==========
+        
+        function calculateAndShowResults() {
+            // Initialize scores
+            const scores = {};
+            Object.keys(patterns).forEach(pattern => {
+                scores[pattern] = 0;
+            });
+            
+            // Calculate scores
+            questions.forEach(question => {
+                const answer = answers[question.id];
+                if (answer) {
+                    scores[answer]++;
+                }
+            });
+            
+            // Calculate percentages
+            const percentages = {};
+            Object.keys(patterns).forEach(pattern => {
+                percentages[pattern] = (scores[pattern] / questions.length) * 100;
+            });
+            
+            // Sort patterns by percentage
+            const sortedPatterns = Object.keys(percentages).sort((a, b) => 
+                percentages[b] - percentages[a]
+            );
+            
+            // Render results
+            renderResults(sortedPatterns, percentages);
+            nextScreen('screen-results');
+        }
+
+        function renderResults(sortedPatterns, percentages) {
+            const topPattern = sortedPatterns[0];
+            const topPercentage = percentages[topPattern];
+            
+            // Greeting
+            const greeting = userName ? `مرحباً ${userName}` : 'مرحباً بك';
+            document.getElementById('greetingText').textContent = greeting;
+            
+            // Top pattern card
+            const topCard = document.getElementById('topPatternCard');
+            const patternData = patterns[topPattern];
+            
+            topCard.innerHTML = `
+                <div class="top-pattern-card">
+                    <h3>${topPattern}</h3>
+                    <div class="percentage">${topPercentage.toFixed(1)}%</div>
+                    
+                    <div class="pattern-section">
+                        <h4>نقاط القوة:</h4>
+                        <p>${patternData.strengths}</p>
+                    </div>
+                    
+                    <div class="pattern-section">
+                        <h4>التحدي:</h4>
+                        <p>${patternData.challenge}</p>
+                    </div>
+                    
+                    <div class="pattern-section">
+                        <h4>نصيحة:</h4>
+                        <p>${patternData.advice}</p>
+                    </div>
+                    
+                    <div class="affirmation">
+                        <strong>تأكيد:</strong> "${patternData.affirmation}"
+                    </div>
+                </div>
+            `;
+            
+            // All patterns
+            const allPatternsContainer = document.getElementById('allPatternsContainer');
+            allPatternsContainer.innerHTML = '';
+            
+            sortedPatterns.forEach(pattern => {
+                const percentage = percentages[pattern];
+                
+                const patternCard = document.createElement('div');
+                patternCard.className = 'pattern-bar-item';
+                patternCard.innerHTML = `
+                    <div class="pattern-bar-header">
+                        <div class="pattern-bar-title">${pattern}</div>
+                        <div class="pattern-bar-percentage">${percentage.toFixed(1)}%</div>
+                    </div>
+                    <div class="pattern-progress-bar">
+                        <div class="pattern-progress-fill" style="width: ${percentage}%"></div>
+                    </div>
+                `;
+                allPatternsContainer.appendChild(patternCard);
+            });
+        }
+
+        // ========== Reset Function ==========
+        
+        function resetTest() {
+            currentQuestionIndex = 0;
+            answers = {};
+            userName = "";
+            document.getElementById('userName').value = '';
+            nextScreen('screen-welcome');
+        }
+
+        // ========== Initialize ==========
+        
+        // Show welcome screen on load
+        window.addEventListener('load', () => {
+            nextScreen('screen-welcome');
+        });
+    </script>
+</body>
+</html>
